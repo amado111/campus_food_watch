@@ -1,0 +1,5 @@
+streamlit>=1.67
+folium>=1.0
+streamlit-folium>=0.28
+pandas>=3.0
+openpyxl>=3.1
