@@ -10,11 +10,9 @@ What it does
   * keeps ONLY the columns the map needs, so "Name of Volunteer" (and any
     other column, such as the photo link) never reaches the output file
   * trims stray spaces and removes line breaks inside cells
-  * merges known spelling variants of a food source (see SOURCE_ALIASES)
   * splits the "Coordinates" cell ("lat, lon") into two numbers and checks them
   * writes one tidy CSV: one row per food item
 
-Keep the raw export on your own computer. Only deploy cfw_public.csv.
 """
 from __future__ import annotations
 
@@ -28,15 +26,8 @@ from pathlib import Path
 import pandas as pd
 
 # --------------------------------------------------------------------------
-# Settings you may want to edit
+# Settings
 # --------------------------------------------------------------------------
-
-# Spelling variants of the same food source -> the name to show on the map.
-# Keys are lower-case. "Castilio" and "Castillo" have identical coordinates,
-# so they are treated as one stall. Delete this line if they are different.
-SOURCE_ALIASES = {
-    "castilio": "Castillo",
-}
 
 # Rough centre of the UP Mindanao campus. Only used to warn about typos such as
 # swapped or mistyped coordinates; it does not move anything.
@@ -171,8 +162,6 @@ def main() -> int:
     # ---- text cleanup -----------------------------------------------------
     for col in ("campus_area", "source_name", "frequency", "item_name", "category"):
         df[col] = df[col].map(clean_text)
-    df["source_name"] = df["source_name"].map(
-        lambda s: SOURCE_ALIASES.get(str(s).lower(), s) if pd.notna(s) else s)
 
     # ---- dates, times, prices, coordinates --------------------------------
     df["_date"] = df["observed_date"].map(parse_date)
@@ -204,7 +193,7 @@ def main() -> int:
     # ---- one location per food source -------------------------------------
     # Pins are grouped by (area, source name). A row's coordinates can differ in
     # the last decimals (e.g. from drag-filling cells in Sheets), so each source
-    # gets the average of its rows, rounded to 6 decimals (about 0.1 m).
+    # gets the average of its rows, rounded to 6 decimals
     grp = df.groupby(["campus_area", "source_name"])
     lat_mean = grp["latitude"].transform("mean")
     lon_mean = grp["longitude"].transform("mean")
