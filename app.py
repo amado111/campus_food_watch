@@ -144,13 +144,7 @@ def peso(x: float) -> str:
 
 
 def safe(text: object) -> str:
-    """Escape text for a map popup or tooltip.
-
-    Folium puts popup HTML inside a JavaScript template literal, so besides the
-    usual HTML escaping, backticks, backslashes and '$' are turned into HTML
-    entities. Anything a volunteer typed in the form is therefore shown as plain
-    text and can never run as code.
-    """
+    """Escape text for a map popup or tooltip."""
     out = html.escape(str(text), quote=True)
     return out.replace("\\", "&#92;").replace("`", "&#96;").replace("$", "&#36;")
 
@@ -159,8 +153,7 @@ def safe(text: object) -> str:
 # Map
 # --------------------------------------------------------------------------
 
-# Styles for the popup. The category tabs are pure CSS (hidden radio buttons plus
-# labels), because scripts placed inside a popup do not run.
+# Styles for the popup
 POPUP_CSS = (
     ".cfwp{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:13px;"
     "line-height:1.4;color:#222;width:320px;max-width:100%}"
@@ -277,10 +270,10 @@ def main() -> None:
     st.set_page_config(page_title="Campus Food Watch | UP Mindanao",
                        page_icon="🍚", layout="wide", initial_sidebar_state="collapsed")
 
-    st.title("Wala ba kayong kanin bossing?")
-    st.markdown("**Campus Food Watch** at UP Mindanao. Use the filters to narrow things down, "
-                "then click a pin and pick a food category to see what volunteers recorded, "
-                "what it costs, and when it was observed.")
+    st.title("Campus Food Watch")
+    st.markdown("*Explore food sources across UP Mindanao* and see what they offer, where they are, " \
+    "how much items cost, and when they are open. Our student volunteers document and verify this information to " \
+    "help the campus community compare options and plan meals around their budget and schedule.")
 
     try:
         df = load_data(str(DATA_FILE), DATA_FILE.stat().st_mtime)
@@ -358,7 +351,7 @@ def main() -> None:
             "- Student volunteers collected these entries as part of a citizen science project.\n"
             "- Each item shows the date and time a volunteer observed it. An item counts as "
             "available at that moment, based on what volunteers recorded or purchased during the visit.\n"
-            "- Operating hours and serving sizes were not collected. \"Operates\" is the number of "
+            "- \"Operates\" is the number of "
             "days per week that volunteers reported.\n"
             "- Prices can change, so check the observation date.\n"
             "- Volunteer names are not part of the data behind this map."
