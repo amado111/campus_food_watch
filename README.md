@@ -4,7 +4,7 @@ Campus Food Watch is a student citizen science project that maps food options ac
 
 ## Repository contents
 
-- **Streamlit app** — Displays an interactive map of campus food sources and their recorded offerings.
+- **Streamlit app** — Displays an interactive map of campus food sources and their recorded offerings. The website can be found in: *campusfoodwatch.streamlit.app*
 - **`prepare_data.py`** — Converts cleaned observations into the CSV used by the app and excludes volunteer names.
 - **`cfw_public.csv`** — Contains the food source locations, items, prices, and other observations displayed on the map.
 
